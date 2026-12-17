@@ -1,0 +1,457 @@
+package com.sample.rules
+
+import com.sample.DroolsTest;
+import java.util.Arrays;
+import java.util.List;
+
+declare enum Choice
+    YES("YES"),
+    NO("NO");
+
+    code : String
+end
+
+declare enum Topic
+    SCOTLAND("topic.SCOTLAND"),
+    DOUBLE_WIDE("topic.DOUBLE_WIDE"),
+    BOB_DOUG("topic.BOB_DOUG"),
+    PROJECTS("topic.PROJECTS"),
+    HOCKEY("topic.HOCKEY"),
+    STARGATE("topic.STARGATE"),
+    HIPSTER("topic.HIPSTER"),
+    DRIVER("topic.DRIVER"),
+    TAILGATE("topic.TAILGATE"),
+    WIFE("topic.WIFE"),
+    GUINNESS("topic.GUINNESS"),
+    SUMMER("topic.SUMMER"),
+    CHANGE("topic.CHANGE"),
+    FRENCH_RUSSIAN("topic.FRENCH_RUSSIAN"),
+    DINNER("topic.DINNER"),
+    GRADUATE("topic.GRADUATE"),
+    PARENTS("topic.PARENTS"),
+    PARROTHEAD("topic.PARROTHEAD"),
+    WORLDLY("topic.WORLDLY"),
+    BAG("topic.BAG"),
+    DRUNK("topic.DRUNK"),
+    LOVE_BEER("topic.LOVE_BEER"),
+    LOVE_500("topic.LOVE_500");
+
+    key : String
+end
+
+declare enum Beer
+    BREWDOG("beer.BREWDOG"),
+    COUNTRY_CLUB("beer.COUNTRY_CLUB"),
+    ELSINORE("beer.ELSINORE"),
+    COLT_45("beer.COLT_45"),
+    MOLSON_LABATT("beer.MOLSON_LABATT"),
+    STARGATE_BEER("beer.STARGATE_BEER"),
+    HIPSTER_BEER("beer.HIPSTER_BEER"),
+    ODOULS("beer.ODOULS"),
+    LIGHT_BEER("beer.LIGHT_BEER"),
+    MACRO_BEER("beer.MACRO_BEER"),
+    GUINNESS("beer.GUINNESS"),
+    SUMMER_CHANGE("beer.SUMMER_CHANGE"),
+    SUMMER_NO_CHANGE("beer.SUMMER_NO_CHANGE"),
+    DOS_EQUIS("beer.DOS_EQUIS"),
+    DINNER_BEER("beer.DINNER_BEER"),
+    PARENTS_BEER("beer.PARENTS_BEER"),
+    GRADUATED_BEER("beer.GRADUATED_BEER"),
+    LANDSHARK("beer.LANDSHARK"),
+    WORLDLY_BEER("beer.WORLDLY_BEER"),
+    REUSABLE_BAG_BEER("beer.REUSABLE_BAG_BEER"),
+    DRUNK_BEER("beer.DRUNK_BEER"),
+    UTOPIAS("beer.UTOPIAS"),
+    TRUE_BEER_LOVER("beer.TRUE_BEER_LOVER"),
+    RANDOM_BEER("beer.RANDOM_BEER");
+
+    key : String
+end
+
+declare Answer
+    topic : Topic
+    choice : Choice
+end
+
+global DroolsTest gui;
+
+function Choice askYesNo(DroolsTest gui, Topic topic) {
+    List<String> opts = Arrays.asList(Choice.YES.getCode(), Choice.NO.getCode());
+    String odp = gui.ask(topic.getKey(), "choice.", opts, Choice.YES.getCode());
+    return Choice.valueOf(odp);
+}
+
+rule "Start"
+    when
+        not Answer(topic == Topic.SCOTLAND)
+    then
+        insert(new Answer(Topic.SCOTLAND, askYesNo(gui, Topic.SCOTLAND)));
+end
+
+rule "BrewDog"
+    when
+        Answer(topic == Topic.SCOTLAND, choice == Choice.YES)
+    then
+        gui.showResult(Beer.BREWDOG.getKey());
+        drools.halt();
+end
+
+rule "Double-wide"
+    when
+        Answer(topic == Topic.SCOTLAND, choice == Choice.NO)
+        not Answer(topic == Topic.DOUBLE_WIDE)
+    then
+        insert(new Answer(Topic.DOUBLE_WIDE, askYesNo(gui, Topic.DOUBLE_WIDE)));
+end
+
+rule "Country Club"
+    when
+        Answer(topic == Topic.DOUBLE_WIDE, choice == Choice.YES)
+    then
+        gui.showResult(Beer.COUNTRY_CLUB.getKey());
+        drools.halt();
+end
+
+rule "Bob or Doug"
+    when
+        Answer(topic == Topic.DOUBLE_WIDE, choice == Choice.NO)
+        not Answer(topic == Topic.BOB_DOUG)
+    then
+        insert(new Answer(Topic.BOB_DOUG, askYesNo(gui, Topic.BOB_DOUG)));
+end
+
+rule "Elsinore"
+    when
+        Answer(topic == Topic.BOB_DOUG, choice == Choice.YES)
+    then
+        gui.showResult(Beer.ELSINORE.getKey());
+        drools.halt();
+end
+
+rule "Projects"
+    when
+        Answer(topic == Topic.BOB_DOUG, choice == Choice.NO)
+        not Answer(topic == Topic.PROJECTS)
+    then
+        insert(new Answer(Topic.PROJECTS, askYesNo(gui, Topic.PROJECTS)));
+end
+
+rule "Colt 45 / Steel Reserve"
+    when
+        Answer(topic == Topic.PROJECTS, choice == Choice.YES)
+    then
+        gui.showResult(Beer.COLT_45.getKey());
+        drools.halt();
+end
+
+rule "Hockey"
+    when
+        Answer(topic == Topic.PROJECTS, choice == Choice.NO)
+        not Answer(topic == Topic.HOCKEY)
+    then
+        insert(new Answer(Topic.HOCKEY, askYesNo(gui, Topic.HOCKEY)));
+end
+
+rule "Molson / Labatt Blue"
+    when
+        Answer(topic == Topic.HOCKEY, choice == Choice.YES)
+    then
+        gui.showResult(Beer.MOLSON_LABATT.getKey());
+        drools.halt();
+end
+
+rule "Stargate"
+    when
+        Answer(topic == Topic.HOCKEY, choice == Choice.NO)
+        not Answer(topic == Topic.STARGATE)
+    then
+        insert(new Answer(Topic.STARGATE, askYesNo(gui, Topic.STARGATE)));
+end
+
+rule "Stargate beer"
+    when
+        Answer(topic == Topic.STARGATE, choice == Choice.YES)
+    then
+        gui.showResult(Beer.STARGATE_BEER.getKey());
+        drools.halt();
+end
+
+rule "Hipster"
+    when
+        Answer(topic == Topic.STARGATE, choice == Choice.NO)
+        not Answer(topic == Topic.HIPSTER)
+    then
+        insert(new Answer(Topic.HIPSTER, askYesNo(gui, Topic.HIPSTER)));
+end
+
+rule "Hipster beer"
+    when
+        Answer(topic == Topic.HIPSTER, choice == Choice.YES)
+    then
+        gui.showResult(Beer.HIPSTER_BEER.getKey());
+        drools.halt();
+end
+
+rule "Driver"
+    when
+        Answer(topic == Topic.HIPSTER, choice == Choice.NO)
+        not Answer(topic == Topic.DRIVER)
+    then
+        insert(new Answer(Topic.DRIVER, askYesNo(gui, Topic.DRIVER)));
+end
+
+rule "ODouls"
+    when
+        Answer(topic == Topic.DRIVER, choice == Choice.YES)
+    then
+        gui.showResult(Beer.ODOULS.getKey());
+        drools.halt();
+end
+
+rule "Tailgate"
+    when
+        Answer(topic == Topic.DRIVER, choice == Choice.NO)
+        not Answer(topic == Topic.TAILGATE)
+    then
+        insert(new Answer(Topic.TAILGATE, askYesNo(gui, Topic.TAILGATE)));
+end
+
+rule "Wife"
+    when
+        Answer(topic == Topic.TAILGATE, choice == Choice.YES)
+        not Answer(topic == Topic.WIFE)
+    then
+        insert(new Answer(Topic.WIFE, askYesNo(gui, Topic.WIFE)));
+end
+
+rule "Light beer"
+    when
+        Answer(topic == Topic.WIFE, choice == Choice.YES)
+    then
+        gui.showResult(Beer.LIGHT_BEER.getKey());
+        drools.halt();
+end
+
+rule "Macro beer"
+    when
+        Answer(topic == Topic.WIFE, choice == Choice.NO)
+    then
+        gui.showResult(Beer.MACRO_BEER.getKey());
+        drools.halt();
+end
+
+rule "Guinness check"
+    when
+        Answer(topic == Topic.TAILGATE, choice == Choice.NO)
+        not Answer(topic == Topic.GUINNESS)
+    then
+        insert(new Answer(Topic.GUINNESS, askYesNo(gui, Topic.GUINNESS)));
+end
+
+rule "Guinness"
+    when
+        Answer(topic == Topic.GUINNESS, choice == Choice.YES)
+    then
+        gui.showResult(Beer.GUINNESS.getKey());
+        drools.halt();
+end
+
+rule "Summer"
+    when
+        Answer(topic == Topic.GUINNESS, choice == Choice.NO)
+        not Answer(topic == Topic.SUMMER)
+    then
+        insert(new Answer(Topic.SUMMER, askYesNo(gui, Topic.SUMMER)));
+end
+
+rule "Change"
+    when
+        Answer(topic == Topic.SUMMER, choice == Choice.YES)
+        not Answer(topic == Topic.CHANGE)
+    then
+        insert(new Answer(Topic.CHANGE, askYesNo(gui, Topic.CHANGE)));
+end
+
+rule "Summer change beer"
+    when
+        Answer(topic == Topic.CHANGE, choice == Choice.YES)
+    then
+        gui.showResult(Beer.SUMMER_CHANGE.getKey());
+        drools.halt();
+end
+
+rule "Summer no change"
+    when
+        Answer(topic == Topic.CHANGE, choice == Choice.NO)
+    then
+        gui.showResult(Beer.SUMMER_NO_CHANGE.getKey());
+        drools.halt();
+end
+
+rule "French Russian"
+    when
+        Answer(topic == Topic.SUMMER, choice == Choice.NO)
+        not Answer(topic == Topic.FRENCH_RUSSIAN)
+    then
+        insert(new Answer(Topic.FRENCH_RUSSIAN, askYesNo(gui, Topic.FRENCH_RUSSIAN)));
+end
+
+rule "Dos Equis"
+    when
+        Answer(topic == Topic.FRENCH_RUSSIAN, choice == Choice.YES)
+    then
+        gui.showResult(Beer.DOS_EQUIS.getKey());
+        drools.halt();
+end
+
+rule "Dinner party"
+    when
+        Answer(topic == Topic.FRENCH_RUSSIAN, choice == Choice.NO)
+        not Answer(topic == Topic.DINNER)
+    then
+        insert(new Answer(Topic.DINNER, askYesNo(gui, Topic.DINNER)));
+end
+
+rule "Dinner beer"
+    when
+        Answer(topic == Topic.DINNER, choice == Choice.YES)
+    then
+        gui.showResult(Beer.DINNER_BEER.getKey());
+        drools.halt();
+end
+
+rule "Graduate"
+    when
+        Answer(topic == Topic.DINNER, choice == Choice.NO)
+        not Answer(topic == Topic.GRADUATE)
+    then
+        insert(new Answer(Topic.GRADUATE, askYesNo(gui, Topic.GRADUATE)));
+end
+
+rule "Parents"
+    when
+        Answer(topic == Topic.GRADUATE, choice == Choice.YES)
+        not Answer(topic == Topic.PARENTS)
+    then
+        insert(new Answer(Topic.PARENTS, askYesNo(gui, Topic.PARENTS)));
+end
+
+rule "Parents beer"
+    when
+        Answer(topic == Topic.PARENTS, choice == Choice.YES)
+    then
+        gui.showResult(Beer.PARENTS_BEER.getKey());
+        drools.halt();
+end
+
+rule "Graduated beer"
+    when
+        Answer(topic == Topic.PARENTS, choice == Choice.NO)
+    then
+        gui.showResult(Beer.GRADUATED_BEER.getKey());
+        drools.halt();
+end
+
+rule "Parrothead"
+    when
+        Answer(topic == Topic.GRADUATE, choice == Choice.NO)
+        not Answer(topic == Topic.PARROTHEAD)
+    then
+        insert(new Answer(Topic.PARROTHEAD, askYesNo(gui, Topic.PARROTHEAD)));
+end
+
+rule "Landshark"
+    when
+        Answer(topic == Topic.PARROTHEAD, choice == Choice.YES)
+    then
+        gui.showResult(Beer.LANDSHARK.getKey());
+        drools.halt();
+end
+
+rule "Worldly"
+    when
+        Answer(topic == Topic.PARROTHEAD, choice == Choice.NO)
+        not Answer(topic == Topic.WORLDLY)
+    then
+        insert(new Answer(Topic.WORLDLY, askYesNo(gui, Topic.WORLDLY)));
+end
+
+rule "Worldly beer"
+    when
+        Answer(topic == Topic.WORLDLY, choice == Choice.YES)
+    then
+        gui.showResult(Beer.WORLDLY_BEER.getKey());
+        drools.halt();
+end
+
+rule "Grocery bag"
+    when
+        Answer(topic == Topic.WORLDLY, choice == Choice.NO)
+        not Answer(topic == Topic.BAG)
+    then
+        insert(new Answer(Topic.BAG, askYesNo(gui, Topic.BAG)));
+end
+
+rule "Reusable bag beer"
+    when
+        Answer(topic == Topic.BAG, choice == Choice.YES)
+    then
+        gui.showResult(Beer.REUSABLE_BAG_BEER.getKey());
+        drools.halt();
+end
+
+rule "Drunk"
+    when
+        Answer(topic == Topic.BAG, choice == Choice.NO)
+        not Answer(topic == Topic.DRUNK)
+    then
+        insert(new Answer(Topic.DRUNK, askYesNo(gui, Topic.DRUNK)));
+end
+
+rule "Drunk beer"
+    when
+        Answer(topic == Topic.DRUNK, choice == Choice.YES)
+    then
+        gui.showResult(Beer.DRUNK_BEER.getKey());
+        drools.halt();
+end
+
+rule "Love beer"
+    when
+        Answer(topic == Topic.DRUNK, choice == Choice.NO)
+        not Answer(topic == Topic.LOVE_BEER)
+    then
+        insert(new Answer(Topic.LOVE_BEER, askYesNo(gui, Topic.LOVE_BEER)));
+end
+
+rule "500 love"
+    when
+        Answer(topic == Topic.LOVE_BEER, choice == Choice.YES)
+        not Answer(topic == Topic.LOVE_500)
+    then
+        insert(new Answer(Topic.LOVE_500, askYesNo(gui, Topic.LOVE_500)));
+end
+
+rule "Utopias"
+    when
+        Answer(topic == Topic.LOVE_500, choice == Choice.YES)
+    then
+        gui.showResult(Beer.UTOPIAS.getKey());
+        drools.halt();
+end
+
+rule "True beer lover"
+    when
+        Answer(topic == Topic.LOVE_500, choice == Choice.NO)
+    then
+        gui.showResult(Beer.TRUE_BEER_LOVER.getKey());
+        drools.halt();
+end
+
+rule "Random beer"
+    when
+        Answer(topic == Topic.LOVE_BEER, choice == Choice.NO)
+    then
+        gui.showResult(Beer.RANDOM_BEER.getKey());
+        drools.halt();
+end

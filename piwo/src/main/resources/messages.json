@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "title": "Selector",
+    "resultTitle": "Result",
+    "resultPrefix": "Recommended beer: "
+  },
+  "choice": {
+    "YES": "Yes",
+    "NO": "No"
+  },
+  "topic": {
+    "SCOTLAND": "Are you in Scotland?",
+    "DOUBLE_WIDE": "Do you sleep in a double-wide?",
+    "BOB_DOUG": "Are you Bob or Doug McKenzie?",
+    "PROJECTS": "Do you live in the projects?",
+    "HOCKEY": "Are you a hockey fan eh?",
+    "STARGATE": "Do you know how to access the Stargate?",
+    "HIPSTER": "Are you doing that \"ironic\" hipster thing?",
+    "DRIVER": "Are you the designated driver?",
+    "TAILGATE": "Are you at a tailgate or frat party?",
+    "WIFE": "Is your wife nagging you about the beer gut?",
+    "GUINNESS": "Is Guinness on tap?",
+    "SUMMER": "Is it summer?",
+    "CHANGE": "Are you paying in change?",
+    "FRENCH_RUSSIAN": "Can you speak fluent French, in Russian?",
+    "DINNER": "Are you having a dinner party?",
+    "GRADUATE": "Did you just graduate college?",
+    "PARENTS": "...but did you move back in with your parents?",
+    "PARROTHEAD": "Are you a Parrothead?",
+    "WORLDLY": "Are you trying to seem \"worldly\"?",
+    "BAG": "Did you bring in a reusable grocery bag?",
+    "DRUNK": "Are you drunk?",
+    "LOVE_BEER": "Do you truly love beer?",
+    "LOVE_500": "...$500 love?"
+  },
+  "beer": {
+    "BREWDOG": "BrewDog",
+    "COUNTRY_CLUB": "Country Club Malt Liquor",
+    "ELSINORE": "Elsinore",
+    "COLT_45": "Colt 45 / Steel Reserve",
+    "MOLSON_LABATT": "Molson / Labatt Blue",
+    "STARGATE_BEER": "Rheingold / Esslinger's",
+    "HIPSTER_BEER": "Pabst Blue Ribbon",
+    "ODOULS": "O'Doul's (non-alcohol)",
+    "LIGHT_BEER": "Amstel Light / Miller Lite / Coors Light / Bud Light",
+    "MACRO_BEER": "Amstel Beer / Miller High Life / Coors / Budweiser",
+    "GUINNESS": "Guinness",
+    "SUMMER_CHANGE": "Tequiza / Modelo Especial",
+    "SUMMER_NO_CHANGE": "Corona Extra",
+    "DOS_EQUIS": "Dos Equis (XX)",
+    "DINNER_BEER": "Blue Moon / Samuel Adams / New Belgium / Gordon Biersch",
+    "PARENTS_BEER": "Mickey's / Old Milwaukee / Olde English \"800\"",
+    "GRADUATED_BEER": "Rolling Rock / Beck's / Heineken",
+    "LANDSHARK": "Landshark",
+    "WORLDLY_BEER": "Foster's / Red Stripe / Carlsberg",
+    "REUSABLE_BAG_BEER": "Red Hook / Sierra Nevada / Harp / Newcastle / Stella Artois",
+    "DRUNK_BEER": "Tecate / Moosehead",
+    "UTOPIAS": "Samuel Adams Utopias",
+    "TRUE_BEER_LOVER": "Alaskan Amber / Ale Asylum / Dogfish Head / Double Diamond / Cantillon / Stone Brewing Co. / Full Sail / Hair of the Dog / Clipper City",
+    "RANDOM_BEER": "Michelob Ultra / Bass"
+  }
+}
